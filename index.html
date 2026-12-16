@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>JOY Coffee &amp; Eatery · Purwokerto Selatan</title>
+<title>JOY Coffee & Eatery · Purwokerto Selatan</title>
 <meta name="description" content="Roastery dan eatery di Jl. Pramuka No.253, Purwokerto Selatan. Buka setiap hari 08.00–23.00 WIB.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +75,7 @@ footer .isi{background:var(--forest);border-color:var(--forest)}
 <header>
   <div class="hero">
     <div class="rv"><div>
-      <h1>JOY<small>Coffee &amp; Eatery, roastery di Jalan Pramuka</small></h1>
+      <h1>JOY<small>Coffee & Eatery, roastery di Jalan Pramuka</small></h1>
       <div class="aksi">
         <a class="btn isi" href="#menu">Lihat menu</a>
         <a class="btn" data-maps target="_blank" rel="noopener">Google Maps</a>
@@ -83,7 +83,7 @@ footer .isi{background:var(--forest);border-color:var(--forest)}
       <p id="status">Buka setiap hari 08.00–23.00 WIB</p>
     </div></div>
     <div class="panggung">
-      <div class="rv"><div class="foto" data-label="[FOTO_INTERIOR_JOY]"><img src="[FOTO_INTERIOR_JOY]" alt="Meja kayu dan lampu rotan di JOY"></div></div>
+      <div class="rv"><div class="foto" data-label="Meja kayu dan lampu rotan di JOY"><img src="https://raw.githubusercontent.com/clara23e/JOY-COFFEE-EATERY/refs/heads/main/WhatsApp%20Image%202026-12-16%20at%2011.09.37.jpeg" alt="Meja kayu dan lampu rotan di JOY"></div></div>
       <svg class="stempel" viewBox="0 0 120 120" aria-hidden="true"><path id="o" fill="none" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/><text font-size="11.5" font-weight="800"><textPath href="#o" textLength="262">KOPI · MAKAN · DUDUK LAMA ·</textPath></text><text x="60" y="71" text-anchor="middle" font-family="Fraunces,serif" font-size="32">J</text></svg>
     </div>
   </div>
@@ -92,9 +92,9 @@ footer .isi{background:var(--forest);border-color:var(--forest)}
 <section aria-labelledby="j-ruang">
   <h2 id="j-ruang">Mau duduk di mana?</h2>
   <div class="rv"><div class="ruang">
-    <button type="button" aria-pressed="true"><span class="foto" data-label="[FOTO_INTERIOR_JOY]"><img src="[FOTO_INTERIOR_JOY]" alt=""></span><span class="teks"><b>Meja kayu &amp; lampu rotan</b><span class="ket">Ruang dalam yang hangat, meja kayu lebar di bawah cahaya anyaman.</span></span></button>
-    <button type="button" aria-pressed="false"><span class="foto" data-label="[FOTO_OUTDOOR_JOY]"><img src="[FOTO_OUTDOOR_JOY]" alt=""></span><span class="teks"><b>Halaman hijau</b><span class="ket">Area terbuka dengan tanaman dan tempat duduk melingkar.</span></span></button>
-    <button type="button" aria-pressed="false"><span class="foto" data-label="[FOTO_SUDUT_JOY]"><img src="[FOTO_SUDUT_JOY]" alt=""></span><span class="teks"><b>Sudut rotan</b><span class="ket">Kursi rotan di dekat jendela, teduh untuk kerja atau ngobrol berempat.</span></span></button>
+    <button type="button" aria-pressed="true"><span class="foto" data-label="Meja kayu & lampu rotan"><img src="https://raw.githubusercontent.com/clara23e/JOY-COFFEE-EATERY/refs/heads/main/WhatsApp%20Image%202026-12-16%20at%2011.09.37.jpeg" alt=""></span><span class="teks"><b>Meja kayu & lampu rotan</b><span class="ket">Ruang dalam yang hangat, meja kayu lebar di bawah cahaya anyaman.</span></span></button>
+    <button type="button" aria-pressed="false"><span class="foto" data-label="Halaman hijau"><img src="https://raw.githubusercontent.com/clara23e/JOY-COFFEE-EATERY/refs/heads/main/WhatsApp%20Image%202026-12-16%20at%2011.13.17.jpeg" alt=""></span><span class="teks"><b>Halaman hijau</b><span class="ket">Area terbuka dengan tanaman dan tempat duduk melingkar.</span></span></button>
+    <button type="button" aria-pressed="false"><span class="foto" data-label="Sudut rotan"><img src="https://raw.githubusercontent.com/clara23e/JOY-COFFEE-EATERY/refs/heads/main/WhatsApp%20Image%202026-12-16%20at%2011.14.40.jpeg" alt=""></span><span class="teks"><b>Sudut rotan</b><span class="ket">Kursi rotan di dekat jendela, teduh untuk kerja atau ngobrol berempat.</span></span></button>
   </div></div>
 </section>
 
@@ -134,7 +134,7 @@ ruang.forEach(b=>b.onclick=()=>ruang.forEach(x=>x.setAttribute("aria-pressed",x=
 
 let aktif="Coffee";
 const hasil=$("#hasil"),cari=$("#cari"),kat=$(".kat");
-const aman=s=>s.replace(/&/g,"&amp;");
+const aman=s=>s.replace(/&/g,"&");
 function sorot(n,q){
   const i=q?n.toLowerCase().indexOf(q):-1;
   return i<0?aman(n):aman(n.slice(0,i))+"<mark>"+aman(n.slice(i,i+q.length))+"</mark>"+aman(n.slice(i+q.length));
