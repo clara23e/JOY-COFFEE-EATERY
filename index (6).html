@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JOY Coffee &amp; Eatery · Purwokerto Selatan</title>
+<meta name="description" content="Roastery dan eatery di Jl. Pramuka No.253, Purwokerto Selatan. Buka setiap hari 08.00–23.00 WIB.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--linen:#f7f4ee;--forest:#1f2e26;--terra:#b85d3b;--ochre:#d49a4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:400 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;background:var(--linen);color:var(--forest);overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05}
+h2{font-size:clamp(2.2rem,9vw,4rem);font-weight:500;margin-bottom:24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+#bar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--terra);transform:scaleX(0);transform-origin:left;z-index:20}
+.foto{position:relative;overflow:hidden;background:#cbbfa8}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto.kosong img{display:none}
+.foto.kosong::before{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--forest)}
+header{background:var(--forest);color:var(--linen);padding:calc(26px + env(safe-area-inset-top)) 20px 56px;border-radius:0 0 0 72px}
+.hero{max-width:1100px;margin:auto;display:grid;gap:28px}
+h1{font-size:clamp(5rem,29vw,11rem);font-weight:800;line-height:.82;letter-spacing:-.05em;color:var(--ochre)}
+h1 small{display:block;font:italic 400 clamp(1.6rem,7vw,2.6rem)/1.3 Fraunces,serif;letter-spacing:0;color:var(--linen);margin-top:14px}
+.panggung{position:relative}
+.panggung .foto{aspect-ratio:4/4.6;margin-left:11%;border-radius:999px 0 0 0}
+.stempel{position:absolute;left:0;bottom:-30px;width:128px;fill:var(--linen);background:var(--terra);border-radius:50%;animation:putar 22s linear infinite}
+@keyframes putar{to{transform:rotate(1turn)}}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{padding:13px 22px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid currentColor;transition:translate .2s}
+.btn.isi{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn:hover{translate:0 -3px}
+#status{margin-top:18px;font-weight:600}
+section{max-width:1100px;margin:auto;padding:80px 20px 0}
+.ruang{display:flex;flex-direction:column;gap:8px}
+.ruang button{position:relative;flex:none;height:86px;border:0;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;font-family:inherit;transition:height .6s cubic-bezier(.7,0,.2,1),flex-grow .6s cubic-bezier(.7,0,.2,1)}
+.ruang button[aria-pressed=true]{height:430px}
+.ruang .foto{position:absolute;inset:0}
+.ruang .teks{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,#121c17ee);z-index:1}
+.ruang b{display:block;font:500 1.45rem/1.15 Fraunces,serif}
+.ruang span.ket{display:none;font-size:.92rem;margin-top:6px}
+.ruang [aria-pressed=true] .ket{display:block;animation:muncul .5s .3s both}
+@keyframes muncul{from{opacity:0;transform:scale(.96)}}
+.alat{position:sticky;top:env(safe-area-inset-top);z-index:5;background:var(--linen);padding:12px 0}
+#cari{width:100%;font:inherit;padding:14px 18px;border-radius:14px;border:2px solid var(--forest);background:#fff;color:var(--forest)}
+.kat{display:flex;gap:8px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.kat button{flex:none;font:600 .88rem "Plus Jakarta Sans",sans-serif;padding:10px 16px;border:0;border-radius:10px;background:#e8e1d3;color:var(--forest);cursor:pointer}
+.kat button[aria-pressed=true]{background:var(--forest);color:var(--linen)}
+#hasil{padding-top:14px;min-height:50vh}
+#hasil.ganti{animation:muncul .4s ease both}
+#hasil h3{font-size:1.35rem;color:var(--terra);margin:22px 0 4px}
+#hasil ul{list-style:none;columns:2 150px;column-gap:20px}
+#hasil li{break-inside:avoid;padding:9px 0;border-bottom:1px dashed #1f2e2640;font-weight:600;font-size:.93rem;line-height:1.35}
+mark{background:var(--ochre);color:var(--forest)}
+footer{margin-top:90px;background:var(--terra);color:#fff;padding:60px 20px calc(44px + env(safe-area-inset-bottom));border-radius:72px 0 0 0}
+footer>div{max-width:1060px;margin:auto}
+footer .isi{background:var(--forest);border-color:var(--forest)}
+.js .rv>*{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s}
+.js .rv.in>*{clip-path:inset(-10% -10% -10% -10%);transform:none}
+@media(min-width:760px){
+.hero{grid-template-columns:1.1fr 1fr;align-items:end}
+.ruang{flex-direction:row;height:500px}
+.ruang button,.ruang button[aria-pressed=true]{height:auto;flex:1 1 0;min-width:0}
+.ruang button[aria-pressed=true]{flex-grow:3.5}
+.ruang [aria-pressed=false] b{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv>*{clip-path:none;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar" aria-hidden="true"></div>
+
+<header>
+  <div class="hero">
+    <div class="rv"><div>
+      <h1>JOY<small>Coffee &amp; Eatery, roastery di Jalan Pramuka</small></h1>
+      <div class="aksi">
+        <a class="btn isi" href="#menu">Lihat menu</a>
+        <a class="btn" data-maps target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <p id="status">Buka setiap hari 08.00–23.00 WIB</p>
+    </div></div>
+    <div class="panggung">
+      <div class="rv"><div class="foto" data-label="[FOTO_INTERIOR_JOY]"><img src="[FOTO_INTERIOR_JOY]" alt="Meja kayu dan lampu rotan di JOY"></div></div>
+      <svg class="stempel" viewBox="0 0 120 120" aria-hidden="true"><path id="o" fill="none" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/><text font-size="11.5" font-weight="800"><textPath href="#o" textLength="262">KOPI · MAKAN · DUDUK LAMA ·</textPath></text><text x="60" y="71" text-anchor="middle" font-family="Fraunces,serif" font-size="32">J</text></svg>
+    </div>
+  </div>
+</header>
+
+<section aria-labelledby="j-ruang">
+  <h2 id="j-ruang">Mau duduk di mana?</h2>
+  <div class="rv"><div class="ruang">
+    <button type="button" aria-pressed="true"><span class="foto" data-label="[FOTO_INTERIOR_JOY]"><img src="[FOTO_INTERIOR_JOY]" alt=""></span><span class="teks"><b>Meja kayu &amp; lampu rotan</b><span class="ket">Ruang dalam yang hangat, meja kayu lebar di bawah cahaya anyaman.</span></span></button>
+    <button type="button" aria-pressed="false"><span class="foto" data-label="[FOTO_OUTDOOR_JOY]"><img src="[FOTO_OUTDOOR_JOY]" alt=""></span><span class="teks"><b>Halaman hijau</b><span class="ket">Area terbuka dengan tanaman dan tempat duduk melingkar.</span></span></button>
+    <button type="button" aria-pressed="false"><span class="foto" data-label="[FOTO_SUDUT_JOY]"><img src="[FOTO_SUDUT_JOY]" alt=""></span><span class="teks"><b>Sudut rotan</b><span class="ket">Kursi rotan di dekat jendela, teduh untuk kerja atau ngobrol berempat.</span></span></button>
+  </div></div>
+</section>
+
+<section id="menu" aria-labelledby="j-menu">
+  <h2 id="j-menu">Menu</h2>
+  <div class="alat">
+    <input id="cari" type="search" placeholder="Cari menu, misalnya latte" aria-label="Cari nama menu">
+    <div class="kat"></div>
+  </div>
+  <div id="hasil" aria-live="polite"></div>
+</section>
+
+<footer>
+  <div class="rv"><div>
+    <h2>Mampir ke JOY</h2>
+    <p>Jl. Pramuka No.253, Purwokerto Selatan<br>Buka setiap hari 08.00–23.00 WIB</p>
+    <div class="aksi">
+      <a class="btn isi" data-maps target="_blank" rel="noopener">Buka Google Maps</a>
+      <a class="btn" href="https://www.instagram.com/joycoffee.pwt/" target="_blank" rel="noopener">@joycoffee.pwt</a>
+    </div>
+  </div></div>
+</footer>
+
+<script>
+const MENU={
+"Coffee":{"":"Espresso,Americano,Long Black,Cappuccino,Latte,Piccolo,Brown Latte,Brulle Coffee,Hazelnut Macchiato,Pistachio Latte,Mochaccino,V60 Local,V60 Import,Tubruk,Vietnam Drip"},
+"Non Coffee & Tea":{"":"Matcha Latte,Hojicha Latte,Red Velvet,Dark Chocolate,Choco Mint,Choco Nut,Mojito JOY,Mocktail TAN,Mocktail Blue,Pine Witch,Purple Pink,Cloudy FJM,Joy Power,Ginger,Jasmine,Pitaya Paradise,Agua de Sandia","Tea Series":"Hot/Iced Tea,Lemon Tea,Lychee Tea,Iced Strawberry Tea,Thai Tea","Mineral Water":"550ML,220ML"},
+"Breakfast & Rice":{"":"Cheese Sando,Special Sando,Teriyaki Sando,Joy Sandwich,Egg Fried Rice,Gongso Fried Rice,Teri Medan Fried Rice,XO Fried Rice,Yakimeshi Fried Rice,Chicken Katsu Curry Rice,Chicken Katsu Teriyaki,Chicken Nanban,Nasi Chicken Blackpepper,Nasi Chicken Skin,Sambal Matah,Joyful Tomyum Rice","Add-Ons":"Joy Salad,Sesame Salad,Grill Chicken,Telor Ceplok,White Rice"},
+"Pasta & Snack":{"Pasta":"Aglio e Olio,Alfredo,Bolognese,Carbonara,Parmigiana,Pesto Chicken,Spaghetti,Tomyum Noodle","Snack":"Chicken Kaarage,Chicken Skin Cabe Garam,Chicken Skin Original,Fried Dumpling,Joy French Fries,Onion Ring,Spicy Chicken Wonton,Stuffed Fries Bolognesse,Tahu Cabe Garam"},
+"Dessert & Package":{"Dessert":"Choco Lava,Strawberry Pancake,Joy Berry,Savory Waffle,Bunny Panna Cota,Napping Ted,Sorbet,Jerry's Cheesecake,Sleepy Dog Mouse","Package":"Dear Sweet Series,Joy Your Belly 1 & 2,Simple Me 1–3,Brown Your Belly 1 & 2,Brownie Bites 1–3"}};
+document.documentElement.classList.add("js");
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$("[data-maps]").forEach(a=>a.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent("Joy Coffee & Eatery, Jl. Pramuka No.253, Purwokerto Selatan"));
+$$(".foto img").forEach(i=>{const k=()=>i.parentNode.classList.add("kosong");i.onerror=k;if(i.complete&&!i.naturalWidth)k()});
+const ruang=$$(".ruang button");
+ruang.forEach(b=>b.onclick=()=>ruang.forEach(x=>x.setAttribute("aria-pressed",x===b)));
+
+let aktif="Coffee";
+const hasil=$("#hasil"),cari=$("#cari"),kat=$(".kat");
+const aman=s=>s.replace(/&/g,"&amp;");
+function sorot(n,q){
+  const i=q?n.toLowerCase().indexOf(q):-1;
+  return i<0?aman(n):aman(n.slice(0,i))+"<mark>"+aman(n.slice(i,i+q.length))+"</mark>"+aman(n.slice(i+q.length));
+}
+function tampil(){
+  const q=cari.value.trim().toLowerCase();
+  let html="";
+  for(const [k,grup] of Object.entries(MENU)){
+    if(!q&&k!==aktif)continue;
+    for(const [sub,isi] of Object.entries(grup)){
+      const list=isi.split(",").filter(n=>(n+" "+sub).toLowerCase().includes(q));
+      if(list.length)html+=`<h3>${aman(sub||k)}</h3><ul>${list.map(n=>`<li>${sorot(n,q)}</li>`).join("")}</ul>`;
+    }
+  }
+  hasil.innerHTML=html||"<p>Menu tidak ditemukan. Coba kata lain, misalnya “latte” atau “rice”.</p>";
+  [...kat.children].forEach(b=>b.setAttribute("aria-pressed",!q&&b.textContent===aktif));
+  hasil.classList.remove("ganti");void hasil.offsetWidth;hasil.classList.add("ganti");
+}
+Object.keys(MENU).forEach(k=>{
+  const b=document.createElement("button");b.type="button";b.textContent=k;
+  b.onclick=()=>{
+    aktif=k;cari.value="";tampil();
+    b.scrollIntoView({block:"nearest",inline:"center"});
+    if(hasil.getBoundingClientRect().top<0)$("#menu .alat").nextElementSibling.scrollIntoView();
+  };
+  kat.append(b);
+});
+hasil.style.scrollMarginTop="150px";
+cari.oninput=tampil;tampil();
+
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  $$(".rv").forEach(el=>io.observe(el));
+}else $$(".rv").forEach(el=>el.classList.add("in"));
+
+const bar=$("#bar");
+function gulir(){const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`}
+addEventListener("scroll",gulir,{passive:true});addEventListener("resize",gulir);gulir();
+
+const jam=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hourCycle:"h23",timeZone:"Asia/Jakarta"}).format(new Date());
+$("#status").textContent=(jam>=8&&jam<23?"Sedang buka. ":"Sedang tutup. ")+"Setiap hari 08.00–23.00 WIB";
+</script>
+</body>
+</html>
